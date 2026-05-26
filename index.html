@@ -5,24 +5,125 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>내 첫번째 아이디어</title>
+    <!-- Pretendard 고가독성 한글 폰트 적용 -->
+    <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
     <style>
         :root {
-            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --primary-color: #2ed573;
+            /* 연한 녹색 */
+            --secondary-color: #2f3542;
+            /* 주 색상에 어울리는 어두운 계열 (차콜/슬레이트) */
+            --bg-gradient: linear-gradient(135deg, #f6fcf8 0%, #dcf0e4 100%);
             --card-bg: rgba(255, 255, 255, 0.85);
             --text-primary: #2d3436;
-            --accent-color: #0984e3;
+            --accent-color: var(--primary-color);
         }
 
         body {
             margin: 0;
             padding: 0;
             display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+            flex-direction: column;
+            min-height: 100vh;
             background: var(--bg-gradient);
             font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
-            overflow: hidden;
+        }
+
+        /* 헤더 스타일 */
+        .app-header {
+            background: var(--secondary-color);
+            color: white;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .header-icon {
+            width: 1.6rem;
+            height: 1.6rem;
+            color: white;
+            /* 텍스트 색상과 동일 */
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .header-title {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 2.5rem;
+            /* 적당한 간격을 줘서 붙어 보이지 않게 조절 */
+        }
+
+        .nav-item {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 8px rgba(46, 213, 115, 0.4);
+        }
+
+        /* 본문 스타일 */
+        .app-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 1.5rem;
+            gap: 5rem;
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        .content-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #2d3436;
+            margin-bottom: 2.5rem;
+            position: relative;
+            letter-spacing: -1px;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
         }
 
         .container {
@@ -32,13 +133,16 @@
             padding: 4rem 6rem;
             border-radius: 32px;
             box-shadow:
-                0 10px 25px rgba(0, 0, 0, 0.05),
-                0 20px 50px rgba(0, 0, 0, 0.05);
+                0 10px 25px rgba(0, 0, 0, 0.03),
+                0 20px 50px rgba(0, 0, 0, 0.03);
             text-align: center;
             transform: translateY(0);
             transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
             border: 1px solid rgba(255, 255, 255, 0.6);
             position: relative;
+            max-width: 500px;
+            width: 100%;
+            box-sizing: border-box;
         }
 
         .container::before {
@@ -61,13 +165,13 @@
         .container:hover {
             transform: translateY(-12px) scale(1.01);
             box-shadow:
-                0 30px 60px rgba(0, 0, 0, 0.1);
+                0 30px 60px rgba(0, 0, 0, 0.08);
         }
 
         .tag {
             display: inline-block;
             padding: 0.5rem 1rem;
-            background: rgba(9, 132, 227, 0.1);
+            background: rgba(46, 213, 115, 0.1);
             color: var(--accent-color);
             border-radius: 100px;
             font-size: 0.85rem;
@@ -97,26 +201,208 @@
         .btn-next {
             margin-top: 2.5rem;
             padding: 1rem 2.5rem;
-            background: #0984e3;
+            background: var(--btn-bg, var(--primary-color));
             color: white;
             border: none;
             border-radius: 100px;
             font-size: 1.1rem;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(9, 132, 227, 0.3);
-            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(46, 213, 115, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            /* 바운스 효과 추가 */
             outline: none;
+            display: inline-block;
         }
 
         .btn-next:hover {
-            background: #00cec9;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 206, 201, 0.4);
+            background: var(--secondary-color) !important;
+            transform: translateY(-4px) scale(1.05);
+            /* 살짝 커지고 들리는 효과 */
+            box-shadow: 0 8px 25px rgba(47, 53, 66, 0.4) !important;
         }
 
         .btn-next:active {
-            transform: translateY(0);
+            transform: translateY(-1px) scale(0.98);
+            /* 클릭 시 꾹 눌리는 물리적 느낌 */
+        }
+
+        /* 리뷰 그리드 */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            width: 100%;
+            max-width: 900px;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 768px) {
+
+            /* 헤더 모바일 레이아웃: 로고와 메뉴 세로 배치 */
+            .app-header {
+                flex-direction: column;
+                gap: 1.2rem;
+                padding: 1.5rem;
+                text-align: center;
+            }
+
+            /* 네비게이션 메뉴 세로로 쌓기 */
+            .header-nav {
+                flex-direction: column;
+                gap: 0.8rem;
+                width: 100%;
+                align-items: center;
+            }
+
+            /* 본문 섹션 모바일 여백 및 레이아웃 최적화 */
+            .app-content {
+                padding: 2.5rem 1rem;
+                gap: 3.5rem;
+            }
+
+            /* 제목 크기 조율 */
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 1.8rem;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            /* 메인 카드 패딩 축소 (더 나은 방법 제안 적용) */
+            .container {
+                padding: 2.5rem 1.5rem;
+            }
+
+            /* 모바일 본문 폰트 크기 미세 감축 */
+            .sub-text {
+                font-size: 0.95rem;
+                margin-top: 1.2rem;
+            }
+
+            .review-comment {
+                font-size: 0.95rem;
+            }
+
+            .nav-item {
+                font-size: 0.95rem;
+            }
+
+            .user-role {
+                font-size: 0.8rem;
+            }
+
+            .footer-text {
+                font-size: 0.85rem;
+            }
+
+            /* 모바일 터치 최적화 버튼 패딩 */
+            .btn-next {
+                padding: 1.1rem 3rem;
+                /* 손가락 터치 영역 확대 */
+                font-size: 1rem;
+                width: 85%;
+                max-width: 280px;
+                box-sizing: border-box;
+            }
+
+            /* 후기 그리드 1열 세로 정렬 및 간격 조율 */
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .review-card {
+                padding: 1.8rem;
+            }
+        }
+
+        .review-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .review-user {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            margin-right: 1.2rem;
+        }
+
+        .user-meta {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #2d3436;
+        }
+
+        .user-role {
+            font-size: 0.85rem;
+            color: #636e72;
+            margin-top: 0.15rem;
+            font-weight: 400;
+            /* 본문 일반 굵기 */
+        }
+
+        .review-rating {
+            margin-left: auto;
+            font-size: 1.1rem;
+        }
+
+        .review-comment {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #4f5b66;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        /* 푸터 스타일 */
+        .app-footer {
+            background: #f1f2f6;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 1.2rem;
+            text-align: center;
+        }
+
+        .footer-text {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #74b9ff;
+            /* 회색 배경 위에 파란색/하늘색 톤 글씨 또는 차분한 회색 */
+            color: #57606f;
+            font-weight: 400;
+            /* 본문 일반 굵기 */
+            letter-spacing: 0.5px;
         }
 
         @keyframes fadeIn {
@@ -138,19 +424,75 @@
 </head>
 
 <body>
-    <div class="container">
-        <div class="tag">Today's Message</div>
-        <h1 id="main-text">오늘도 힘내세요!</h1>
-        <p class="sub-text" id="sub-text">당신의 하루가 반짝이기를 응원합니다.</p>
-        <button class="btn-next" onclick="changeMessage()">다음 문장 보기</button>
-    </div>
+    <header class="app-header">
+        <div class="header-logo">
+            <!-- 반짝이는 별 SVG 아이콘 -->
+            <svg class="header-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+            </svg>
+            <h2 class="header-title">나의 첫 서비스</h2>
+        </div>
+        <nav class="header-nav">
+            <a href="#" class="nav-item">소개</a>
+            <a href="#" class="nav-item">기능</a>
+            <a href="#" class="nav-item">문의</a>
+        </nav>
+    </header>
+
+    <main class="app-content">
+        <!-- 핵심 기능 소개 섹션 -->
+        <section class="content-section" id="features">
+            <h2 class="section-title">핵심 기능 소개</h2>
+            <div class="container">
+                <div class="tag">Today's Message</div>
+                <h1 id="main-text">오늘도 힘내세요!</h1>
+                <p class="sub-text" id="sub-text">당신의 하루가 반짝이기를 응원합니다.</p>
+                <button class="btn-next" onclick="changeMessage()">다음 문장 보기</button>
+            </div>
+        </section>
+
+        <!-- 사용자 후기 섹션 -->
+        <section class="content-section" id="reviews">
+            <h2 class="section-title">사용자 후기</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-user">
+                        <img src="assets/user1.png" alt="김도현 프로필" class="user-avatar">
+                        <div class="user-meta">
+                            <span class="user-name">김도현</span>
+                            <span class="user-role">Frontend Developer</span>
+                        </div>
+                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="review-comment">"매일 출근길에 이 서비스를 보면서 큰 힘을 얻고 있습니다. 버튼 클릭 시 바뀌는 문장과 색감 변화가 매력적이에요."</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-user">
+                        <img src="assets/user2.png" alt="이지원 프로필" class="user-avatar">
+                        <div class="user-meta">
+                            <span class="user-name">이지원</span>
+                            <span class="user-role">UI/UX Designer</span>
+                        </div>
+                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="review-comment">"카드 UI의 글래스모피즘 효과가 아주 트렌디합니다. 텍스트가 전환될 때의 섬세한 페이드 애니메이션 덕분에 계속 머무르고 싶네요."
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p class="footer-text">ⓒ 2026 My Service</p>
+    </footer>
 
     <script>
         const messages = [
-            { main: "오늘도 힘내세요!", sub: "당신의 하루가 반짝이기를 응원합니다.", color: "#0984e3" },
-            { main: "오늘도 해냈어요!", sub: "어려운 일들도 하나씩 해결해 나가는 당신이 대견합니다.", color: "#f1c40f" },
-            { main: "조금씩 나아지고 있어요.", sub: "천천히 가도 괜찮아요. 중요한 것은 멈추지 않는 마음입니다.", color: "#e67e22" },
-            { main: "이대로 계속 가봅시다.", sub: "꾸준함은 반드시 달콤한 열매를 맺을 거예요.", color: "#2ecc71" }
+            { main: "오늘도 힘내세요!", sub: "당신의 하루가 반짝이기를 응원합니다.", color: "#2ed573" },
+            { main: "오늘도 해냈어요!", sub: "어려운 일들도 하나씩 해결해 나가는 당신이 대견합니다.", color: "#26de81" },
+            { main: "조금씩 나아지고 있어요.", sub: "천천히 가도 괜찮아요. 중요한 것은 멈추지 않는 마음입니다.", color: "#10ac84" },
+            { main: "이대로 계속 가봅시다.", sub: "꾸준함은 반드시 달콤한 열매를 맺을 거예요.", color: "#05c46b" }
         ];
 
         let currentIndex = 0;
@@ -172,8 +514,8 @@
             mainEl.textContent = currentMsg.main;
             subEl.textContent = currentMsg.sub;
 
-            // 버튼 색상 변경
-            btnEl.style.backgroundColor = currentMsg.color;
+            // CSS 변수 변경으로 테마 버튼 색상 업데이트
+            btnEl.style.setProperty('--btn-bg', currentMsg.color);
             btnEl.style.boxShadow = `0 4px 15px ${currentMsg.color}4D`; // 30% 투명도 (4D)
 
             mainEl.classList.add('animate');
